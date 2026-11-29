@@ -7,6 +7,8 @@ const ejsMate=require("ejs-mate");
 const expressError=require("./utils/expressError.js");
 const listings=require("./routes/listings");
 const reviews=require("./routes/reviews");
+const session = require('express-session');
+const flash=require('connect-flash');
 
 app.set("view engine","ejs")
 app.set("views",path.join(__dirname,"views"));
@@ -29,6 +31,26 @@ main().then(()=>{
 }).catch((err)=>{
     console.log(err);
 })
+
+const sessionOptions={
+     resave:false,
+    saveUninitialized:true,
+    secret:"mysuperscretcode",
+    cookie:{
+        expires:Date.now()+7*24*60*60*1000,
+        maxAge:7*24*60*60*1000,
+        httpOnly:true,
+    }
+};
+
+app.use(session(sessionOptions));
+app.use(flash());
+
+app.use((req,res,next)=>{
+    res.locals.success=req.flash('success');
+    res.locals.error=req.flash('error');
+    next();
+});
 
 //listings routes
 app.use("/listing",listings);
