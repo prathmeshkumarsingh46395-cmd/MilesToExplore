@@ -9,6 +9,10 @@ const listings=require("./routes/listings");
 const reviews=require("./routes/reviews");
 const session = require('express-session');
 const flash=require('connect-flash');
+const User=requrire("./models/user.js");
+const LocalStrategy=require("passport-local");
+const pasport=require("passport");
+const passport = require("passport");
 
 app.set("view engine","ejs")
 app.set("views",path.join(__dirname,"views"));
@@ -45,6 +49,13 @@ const sessionOptions={
 
 app.use(session(sessionOptions));
 app.use(flash());
+
+app.use(passport.initialize());
+app.use(passport.session);
+passport.use(new LocalStrategy(User.authenticate()));
+
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 app.use((req,res,next)=>{
     res.locals.success=req.flash('success');
