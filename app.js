@@ -5,13 +5,10 @@ const path=require("path")
 const methodOverride=require("method-override");
 const ejsMate=require("ejs-mate");
 const expressError=require("./utils/expressError.js");
-const listings=require("./routes/listings");
-const reviews=require("./routes/reviews");
 const session = require('express-session');
 const flash=require('connect-flash');
-const User=requrire("./models/user.js");
+const User=require("./models/user.js");
 const LocalStrategy=require("passport-local");
-const pasport=require("passport");
 const passport = require("passport");
 
 app.set("view engine","ejs")
@@ -20,6 +17,12 @@ app.use(express.urlencoded({extended:true}));
 app.use(methodOverride("_method"));
 app.engine("ejs",ejsMate);
 app.use(express.static(path.join(__dirname,"public")))
+
+const listingRouter=require("./routes/listings");
+const reviewRouter=require("./routes/reviews");
+const userRouter=require("./routes/user");
+
+
 let mongo_url='mongodb://127.0.0.1:27017/MilesToExplore';
 
 async function main() {
@@ -51,7 +54,7 @@ app.use(session(sessionOptions));
 app.use(flash());
 
 app.use(passport.initialize());
-app.use(passport.session);
+app.use(passport.session());
 passport.use(new LocalStrategy(User.authenticate()));
 
 passport.serializeUser(User.serializeUser());
@@ -64,10 +67,13 @@ app.use((req,res,next)=>{
 });
 
 //listings routes
-app.use("/listing",listings);
+app.use("/listing",listingRouter);
 
 //reviews routes
-app.use("/listing/:id/review",reviews);
+app.use("/listing/:id/review",reviewRouter);
+
+//reviews routes
+app.use("/",userRouter);
 
 app.all("/*splat",(req,res,next)=>{
 next(new expressError(404,"page not found!"));
