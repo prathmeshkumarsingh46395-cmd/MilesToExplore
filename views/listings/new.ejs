@@ -3,7 +3,7 @@
     <div class="row-4 offset-2">
         <div class="col-8">
     <h3>Create A New Listing</h3>
-    <form method="POST" action="/listing" novalidate class="needs-validation">
+    <form method="POST" action="/listing" novalidate class="needs-validation" enctype="multipart/form-data">
         <div class="mb-3 ">
             <label for="title" class="form-label"  >Title</label>
             <input placeholder="add a catchy title"   name="listing[title]" type="text" class="form-control" required>
@@ -26,7 +26,7 @@
         </div>
         <div class="mb-3">
             <label for="image" class="form-label">Image</label>
-            <input placeholder="enter image url"   name="listing[image]" type="text" class="form-control" required>
+            <input    name="listing[image]" type="file" class="form-control" required>
             <div class="invalid-feedback">
         Please upload an image of  the property.
       </div>
