@@ -123,3 +123,8 @@ flex-direction: column;
     padding-left: 0 !important;
     padding-right: 0 !important;
 }
+
+#map{
+    height: 400px;
+    width: 80vh;
+}

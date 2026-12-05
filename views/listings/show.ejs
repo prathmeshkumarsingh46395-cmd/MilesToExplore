@@ -1,5 +1,7 @@
 <% layout("/layouts/boilerplate")%>
-   
+   <script>
+    const TokkenForMap="<%=process.env.MAP_TOKKEN%>";
+   </script>
     <div class="row">
         <div class="col-8 offset-3 mt-3">
     <h3><%=list.title%></h3>
@@ -34,8 +36,9 @@
 
    
     <div class="col-8 offset-3">
-        <hr>
+        
          <%if(user){%>
+            <hr>
         <h4>Leave A Review</h4>
         <form action="/listing/<%=list._id%>/review" method="post" novalidate class="needs-validation">
             <fieldset class="starability-slot">
@@ -62,8 +65,9 @@
         </form>
         <%}%>
         
-        <p><b>All Reviews</b></p>
+        <%if(list.reviews.length>0){%>
         <div class="row">
+            <p><b>All Reviews</b></p>
             <% for(review of list.reviews){%>
                 <div class="card col-6 mb-3 ms-3" style="max-width: 320px;">
   <div class="card-body">
@@ -82,6 +86,13 @@
                 
                 <%}%>
                 </div>
-        
+                <%}%>
+                
+<div class="col-6  mb-3">
+                    <h3>where you'll be</h3>
+                    <div id="map"></div>
+                </div>        
+                
     </div>
  
+<script src="/js/map.js"></script>
