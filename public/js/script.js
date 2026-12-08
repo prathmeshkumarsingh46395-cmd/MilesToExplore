@@ -17,3 +17,9 @@
     }, false)
   })
 })()
+
+//adding event listner to diplay tax button
+const displayTaxButton=document.getElementById("switchMdLabel");
+displayTaxButton.addEventListener("click",(req,res)=>{
+  console.log(displayTaxButton);
+});
