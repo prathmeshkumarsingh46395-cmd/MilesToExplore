@@ -52,6 +52,20 @@
     </div>
 
         </div>
+
+        <div class="mb-3 col-md-4">
+            <label for="listing[tax]" class="form-label">tax in percentage</label>
+            <input  value="<%=listing.tax%>" name="listing[tax]" type="text" class="form-control" required>
+                        <div class="invalid-feedback">
+        Please enter a valid tax.
+      </div>
+      <div class="valid-feedback">
+      valid tax.
+    </div>
+
+        </div>
+        
+        </div>
         <div class="mb-3 col-md-8">
             <label for="listing[country]" class="form-label">Country</label>
             <input  value="<%=listing.country%>" name="listing[country]" type="text" class="form-control" required>
@@ -62,8 +76,6 @@
       country choosen.
     </div>
         </div>
-        </div>
-
 
         <div class="mb-3">
             <label for="listing[location]" class="form-label">Location</label>

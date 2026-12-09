@@ -20,6 +20,15 @@
 
 //adding event listner to diplay tax button
 const displayTaxButton=document.getElementById("switchMdLabel");
-displayTaxButton.addEventListener("click",(req,res)=>{
-  console.log(displayTaxButton);
+if(displayTaxButton){
+  displayTaxButton.addEventListener("click",()=>{
+  let tax=document.getElementsByClassName("tax-info");
+  for(let info of tax){
+    if(info.style.display==="inline"){
+      info.style.display="none";
+    }else{
+      info.style.display="inline";
+    }
+  }
 });
+}

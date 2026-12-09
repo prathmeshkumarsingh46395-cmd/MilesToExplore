@@ -12,6 +12,10 @@ const listingSchema=new Schema({
         filename:String,
     },
     price:Number,
+    tax:{
+        type:Number,
+        default:0,
+    },
     location:String,
     country:String,
     reviews:[{

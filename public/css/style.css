@@ -139,3 +139,7 @@ flex-direction: column;
     text-align: center;
 }
 
+.tax-info{
+    display: none;
+}
+
