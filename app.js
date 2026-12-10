@@ -10,6 +10,7 @@ const methodOverride=require("method-override");
 const ejsMate=require("ejs-mate");
 const expressError=require("./utils/expressError.js");
 const session = require('express-session');
+const MongoStore = require('connect-mongo');
 const flash=require('connect-flash');
 const User=require("./models/user.js");
 const LocalStrategy=require("passport-local");
@@ -28,10 +29,12 @@ const reviewRouter=require("./routes/reviews");
 const userRouter=require("./routes/user");
 
 
-let mongo_url='mongodb://127.0.0.1:27017/MilesToExplore';
+// let mongo_url='mongodb://127.0.0.1:27017/MilesToExplore';
+
+const mongoAtlasUrl=process.env.AtlasDB_URL;
 
 async function main() {
-    await mongoose.connect(mongo_url);
+    await mongoose.connect(mongoAtlasUrl);
 }
 
 
@@ -44,7 +47,19 @@ main().then(()=>{
     console.log(err);
 })
 
+console.log(MongoStore);
+
+const store=MongoStore.default.create({
+    mongoUrl:mongoAtlasUrl,
+    crypto:{
+        secret:"mysuperscretcode",
+    },
+    touchAfter:24*3600,
+});
+
+
 const sessionOptions={
+    store,
      resave:false,
     saveUninitialized:true,
     secret:"mysuperscretcode",
@@ -54,6 +69,12 @@ const sessionOptions={
         httpOnly:true,
     }
 };
+
+
+store.on("error",(err)=>{
+    console.log("Error in MongoSession Store",err);
+});
+
 
 app.use(session(sessionOptions));
 app.use(flash());
