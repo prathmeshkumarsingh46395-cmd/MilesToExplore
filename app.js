@@ -28,9 +28,6 @@ const listingRouter=require("./routes/listings");
 const reviewRouter=require("./routes/reviews");
 const userRouter=require("./routes/user");
 
-
-// let mongo_url='mongodb://127.0.0.1:27017/MilesToExplore';
-
 const mongoAtlasUrl=process.env.AtlasDB_URL;
 
 async function main() {
@@ -52,7 +49,7 @@ console.log(MongoStore);
 const store=MongoStore.default.create({
     mongoUrl:mongoAtlasUrl,
     crypto:{
-        secret:"mysuperscretcode",
+        secret:process.env.SECRET,
     },
     touchAfter:24*3600,
 });
@@ -62,7 +59,7 @@ const sessionOptions={
     store,
      resave:false,
     saveUninitialized:true,
-    secret:"mysuperscretcode",
+    secret:process.env.SECRET,
     cookie:{
         expires:Date.now()+7*24*60*60*1000,
         maxAge:7*24*60*60*1000,
