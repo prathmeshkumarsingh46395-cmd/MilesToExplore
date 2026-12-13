@@ -28,7 +28,7 @@ const listingRouter=require("./routes/listings");
 const reviewRouter=require("./routes/reviews");
 const userRouter=require("./routes/user");
 
-const mongoAtlasUrl=process.env.AtlasDB_URl;
+const mongoAtlasUrl=process.env.AtlasDB_URL;
 
 async function main() {
     await mongoose.connect(mongoAtlasUrl);
