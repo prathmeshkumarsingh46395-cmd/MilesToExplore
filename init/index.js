@@ -1,8 +1,9 @@
 const mongoose=require("mongoose");
 const initData=require("./data.js");
 const Listing=require("../models/listing.js");
+require('dotenv').config({ path: "../.env" })
 
-let mongo_url='mongodb://127.0.0.1:27017/MilesToExplore';
+let mongo_url=process.env.AtlasDB_URL;
 
 async function main() {
     await mongoose.connect(mongo_url);
@@ -14,15 +15,16 @@ main().then(()=>{
     console.log(err);
 })
 
-async function main(){
-    await mongoose.connect(mongo_url);
-}
 
-const initDB=async ()=>{
+const initDB = async () => {
     await Listing.deleteMany({});
-    initData.data=initData.data.map((obj)=>({...obj,owner:"6b0eba1cc411a99948a3b476"}));
+    initData.data = initData.data.map((obj) => ({
+        ...obj,
+        owner: "6b19798fb420c1c898fe5cd8",
+        geometry: { type: "Point", coordinates: [77.209, 28.6139] },
+    }));
     await Listing.insertMany(initData.data);
-
-}
+    console.log("data was initialized");
+};
 
 initDB();  

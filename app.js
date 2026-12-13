@@ -28,7 +28,7 @@ const listingRouter=require("./routes/listings");
 const reviewRouter=require("./routes/reviews");
 const userRouter=require("./routes/user");
 
-const mongoAtlasUrl=process.env.AtlasDB_URL;
+const mongoAtlasUrl=process.env.AtlasDB_URl;
 
 async function main() {
     await mongoose.connect(mongoAtlasUrl);
@@ -99,6 +99,10 @@ app.use("/listing/:id/review",reviewRouter);
 
 //reviews routes
 app.use("/",userRouter);
+
+app.get("/", (req, res) => {
+    res.redirect("/listing");
+});
 
 app.all("/*splat",(req,res,next)=>{
 next(new expressError(404,"page not found!"));
