@@ -9,7 +9,7 @@
         </div>
     <div class="card listing-card col-6 offset-3 show-card">
         <img src="<%=list.image.url%>" class="card-img-top show-img" alt="listing_image">
-        <p class="card-text"><%=list.owner.username%></p>
+        <p class="card-text"><%= list.owner ? list.owner.username : "Hosted by MilesToExplore" %></p>
             <br/>
         <p class="card-text"><%=list.description%></p>
             <br>
@@ -23,7 +23,7 @@
     </div>
     </div>
 
-        <%if(user && user._id.equals(list.owner._id)){%>
+        <%if(list.owner && user._id.equals(list.owner._id)){%>
             <div class="bttnss">
         <a href="/listing/<%=list._id%>/edit" class="btn btn-dark edit-bttn col-1 offset-3 ">edit</a>
     <form method="POST" action="/listing/<%=list._id%>?_method=DELETE" >
